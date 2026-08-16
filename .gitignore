@@ -1,0 +1,5 @@
+.DS_Store
+docs/portfolio/**/original/
+docs/portfolio/**/preview/
+docs/qa/
+*.log

@@ -1,0 +1,15 @@
+{
+  "name": "profirina-site",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Сайт дизайнера интерьера Ирины Рыбаковой",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "preview": "python3 -m http.server 8788 --bind 127.0.0.1 --directory public"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
