@@ -6,7 +6,9 @@
 
 ## Цель
 
-Личный сайт как у референса Шустовой: портфолио, услуги, контакты. Не студия с админкой.
+Личный сайт как у референса Шустовой: портфолио, услуги, контакты.
+
+Публичная часть — 4 страницы + карточка проекта. Сзади будет **админка для портфолио**: добавить проект, обложку, галерею, порядок, черновик. Не отдельный «портал студии».
 
 ## Референс
 
@@ -20,17 +22,8 @@ https://designershustova.wfolio.pro/
 | URL | Роль |
 |-----|------|
 | `/` | Hero + «кто клиент» + био |
-| `/portfolio/` | Сетка проектов |
-| `/portfolio/zhk-zorge-9/` | Галерея квартиры |
-| `/portfolio/zhk-level-prichalny/` | Галерея квартиры |
-| `/portfolio/zhk-level-prichalny-2/` | Вторая квартира в том же ЖК |
-| `/portfolio/sokol/` | Галерея квартиры |
-| `/portfolio/zhk-seliger-city/` | Галерея квартиры |
-| `/portfolio/budapest/` | Галерея гостиничного номера Будапешт |
-| `/portfolio/gostinichnyj-proezd/` | Галерея квартиры |
-| `/portfolio/zhk-rezhisser/` | Галерея квартиры |
-| `/portfolio/dom-tatarstan/` | Галерея дома |
-| `/portfolio/zhk-nakhimov/` | Галерея квартиры |
+| `/portfolio/` | Сетка проектов из `site/data/portfolio.json` |
+| `/portfolio/<slug>/` | Карточка проекта (галерея). Список slug — в JSON |
 | `/uslugi/` | Состав проекта, доп. услуги, импорт из Китая, FAQ |
 | `/contacts/` | Фото + мессенджеры |
 | `/privacy/` | Заготовка 152-ФЗ |
@@ -49,7 +42,7 @@ https://designershustova.wfolio.pro/
 - Проект **ЖК Режиссёр** — 11 визуализаций
 - Проект **Дом в Республике Татарстан** — 8 визуализаций
 - Проект **ЖК Нахимов** — 8 визуализаций
-- Мессенджеры: Telegram [@graphicwizardirina](https://t.me/graphicwizardirina), WhatsApp [+7 906 714-14-60](https://wa.me/79067141460), Max, Instagram [@lady_rybakova](https://www.instagram.com/lady_rybakova/)
+- Мессенджеры: Telegram [@RYBAIR](https://t.me/RYBAIR) (личный, не канал), WhatsApp [+7 906 714-14-60](https://wa.me/79067141460), Max, Instagram [@lady_rybakova](https://www.instagram.com/lady_rybakova/)
 
 ## Тексты
 
@@ -59,12 +52,14 @@ https://designershustova.wfolio.pro/
 
 - Свои био / УТП / город, если захочет заменить черновик
 - Email
-- Ещё проекты
-- Домен, хостинг, бот, Метрика
+- Ещё проекты (через админку, когда будет хостинг)
+- Домен, хостинг, пароль админки, бот, Метрика
 
 ## Стек
 
 HTML + CSS + vanilla JS, Node static server (`site/server.js`, порт 8788).
+
+Портфолио не править в HTML: источник — `site/data/portfolio.json`, сборка — `python3 scripts/render-portfolio.py`. Админка (когда будет хостинг и пароль) пишет JSON + фото в `site/public/img/portfolio/<slug>/` и запускает сборку. GitHub Pages остаётся статическим демо без админки.
 
 ## SEO
 

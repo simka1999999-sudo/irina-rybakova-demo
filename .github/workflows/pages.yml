@@ -27,6 +27,7 @@ jobs:
           PAGES_BASE: /irina-rybakova-demo
           PAGES_ROOT: _site
         run: |
+          python3 scripts/render-portfolio.py
           mkdir -p _site
           cp -R site/public/. _site/
           touch _site/.nojekyll

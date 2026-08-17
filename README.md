@@ -6,9 +6,10 @@
 
 Индексация закрыта (`noindex`, `robots.txt` Disallow). Это превью, не прод.
 
-Локально:
+Портфолио собирается из `site/data/portfolio.json` (под будущую админку):
 
 ```bash
+python3 scripts/render-portfolio.py
 python3 -m http.server 8788 --bind 127.0.0.1 --directory site/public
 ```
 
