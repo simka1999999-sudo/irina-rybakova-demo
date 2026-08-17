@@ -28,10 +28,15 @@
         }
         if (!header.classList.contains("is-sticky")) {
           header.classList.add("is-sticky");
+          if (!reduce) header.classList.add("is-armed");
           requestAnimationFrame(() => {
-            requestAnimationFrame(() => header.classList.add("is-bar"));
+            requestAnimationFrame(() => {
+              header.classList.remove("is-armed");
+              header.classList.add("is-bar");
+            });
           });
         } else {
+          header.classList.remove("is-armed");
           header.classList.add("is-bar");
         }
         return;
@@ -41,19 +46,19 @@
         return;
       }
 
-      header.classList.remove("is-bar");
+      header.classList.remove("is-bar", "is-armed");
       const release = () => {
         barTimer = 0;
-        header.classList.remove("is-sticky");
+        header.classList.remove("is-sticky", "is-armed");
         document.body.style.paddingTop = "";
       };
-      if (hero || reduce) {
+      if (reduce) {
         window.clearTimeout(barTimer);
         release();
         return;
       }
       if (!barTimer) {
-        barTimer = window.setTimeout(release, 450);
+        barTimer = window.setTimeout(release, 650);
       }
     };
 
