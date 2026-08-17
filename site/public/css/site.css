@@ -1066,7 +1066,7 @@ p:last-child {
   }
 }
 
-/* Share widget — светлый круг 36px над контактами */
+/* Share widget — светлый круг 36px; клик открывает окно, как у референса */
 
 .share-fab {
   position: fixed;
@@ -1077,8 +1077,7 @@ p:last-child {
   height: 36px;
 }
 
-.share-fab__btn,
-.share-fab__item {
+.share-fab__btn {
   width: 36px;
   height: 36px;
   border-radius: 50%;
@@ -1091,44 +1090,121 @@ p:last-child {
   backdrop-filter: blur(8px);
 }
 
-.share-fab__btn svg,
-.share-fab__item svg {
+.share-fab__btn svg {
   width: 16px;
   height: 16px;
   display: block;
 }
 
 .share-fab__btn:hover,
-.share-fab__btn:focus-visible,
-.share-fab__item:hover,
-.share-fab__item:focus-visible {
+.share-fab__btn:focus-visible {
   color: var(--ink);
   background: #fff;
 }
 
-.share-fab__btn:focus-visible,
-.share-fab__item:focus-visible {
+.share-fab__btn:focus-visible {
   outline: 2px solid var(--burgundy);
   outline-offset: 2px;
 }
 
-.share-fab__menu {
-  position: absolute;
-  right: 44px;
-  top: 50%;
-  margin-top: -18px;
-  display: flex;
-  flex-direction: row-reverse;
-  gap: 8px;
-}
-
-.share-fab__menu[hidden] {
+.share-card {
+  position: fixed;
+  inset: 0;
+  z-index: 1100;
   display: none;
+  align-items: center;
+  justify-content: center;
+  overflow: auto;
+  background: rgba(35, 35, 35, 0.6);
+  padding: 20px;
 }
 
-.share-fab__item.is-copied {
-  color: #fff;
+.share-card.is-open {
+  display: flex;
+}
+
+.share-card__window {
+  position: relative;
+  width: min(750px, 100%);
+  padding: 40px;
+  background: #fff;
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.06);
+  text-align: left;
+}
+
+.share-card__title {
+  font-family: var(--sans);
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.2;
+  margin: 0 0 20px;
+}
+
+.share-card__link {
+  display: flex;
+  align-items: stretch;
+  max-width: 100%;
+}
+
+.share-card__url {
+  flex: 1;
+  min-width: 0;
+  height: 43px;
+  padding: 12px 14px;
+  border: 0;
+  border-radius: 0;
+  appearance: none;
+  background: rgba(30, 30, 30, 0.05);
+  color: var(--ink);
+  font: inherit;
+}
+
+.share-card__url:focus-visible {
+  outline: 2px solid var(--burgundy);
+  outline-offset: -2px;
+}
+
+.share-card__link button {
+  flex: 0 0 auto;
+  height: 43px;
+  padding: 11px 14px;
   background: var(--ink);
+  color: #fff;
+  border: 1px solid var(--ink);
+  white-space: nowrap;
+}
+
+.share-card__link button:hover,
+.share-card__link button:focus-visible {
+  background: #2a2a2a;
+  color: #fff;
+}
+
+.share-card__link button:focus-visible {
+  outline: 2px solid var(--burgundy);
+  outline-offset: 2px;
+}
+
+.share-card__social {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.share-card__social a {
+  width: 35px;
+  height: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--ink);
+}
+
+.share-card__social svg {
+  width: 28px;
+  height: 28px;
+  display: block;
 }
 
 /* Contact widget — как у референса: круглая кнопка + карточка */
@@ -1322,7 +1398,8 @@ p:last-child {
   height: 16px;
 }
 
-body.contact-card-open {
+body.contact-card-open,
+body.share-card-open {
   overflow: hidden;
 }
 
@@ -1344,6 +1421,10 @@ body.contact-card-open .share-fab {
 
   .contact-card__name { font-size: 28px; }
   .contact-card__phone { font-size: 22px; }
+
+  .share-card__window {
+    padding: 40px 24px 32px;
+  }
 }
 
 @media (max-height: 800px) and (min-width: 861px) {
