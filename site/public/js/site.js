@@ -14,23 +14,46 @@
       return window.scrollY > header.offsetHeight - 8;
     };
 
+    let barTimer = 0;
+
     const syncSticky = () => {
       const past = pastCover();
-      const mobile = window.matchMedia("(max-width: 860px)").matches;
+      const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
       if (past) {
+        window.clearTimeout(barTimer);
+        barTimer = 0;
+        if (!hero && !header.classList.contains("is-sticky")) {
+          document.body.style.paddingTop = `${header.offsetHeight}px`;
+        }
         if (!header.classList.contains("is-sticky")) {
           header.classList.add("is-sticky");
-          requestAnimationFrame(() => header.classList.add("is-bar"));
+          requestAnimationFrame(() => {
+            requestAnimationFrame(() => header.classList.add("is-bar"));
+          });
+        } else {
+          header.classList.add("is-bar");
         }
-      } else {
-        header.classList.remove("is-bar", "is-sticky");
+        return;
       }
 
-      if (!hero && past && mobile) {
-        document.body.style.paddingTop = `${header.offsetHeight}px`;
-      } else {
+      if (!header.classList.contains("is-sticky") && !header.classList.contains("is-bar")) {
+        return;
+      }
+
+      header.classList.remove("is-bar");
+      const release = () => {
+        barTimer = 0;
+        header.classList.remove("is-sticky");
         document.body.style.paddingTop = "";
+      };
+      if (hero || reduce) {
+        window.clearTimeout(barTimer);
+        release();
+        return;
+      }
+      if (!barTimer) {
+        barTimer = window.setTimeout(release, 450);
       }
     };
 
