@@ -184,13 +184,24 @@ p:last-child {
 
 .page-home .logo img {
   height: 72px;
-  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.28));
+  filter: brightness(0) invert(1);
+}
+
+.page-home .site-header.is-sticky .logo img {
+  filter: none;
 }
 
 .page-home .nav-toggle span,
 .page-home .nav-toggle::before,
 .page-home .nav-toggle::after {
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+  background: #fff;
+}
+
+.page-home .site-header.is-sticky .nav-toggle span,
+.page-home .site-header.is-sticky .nav-toggle::before,
+.page-home .site-header.is-sticky .nav-toggle::after {
+  background: var(--logo);
+  box-shadow: none;
 }
 
 .logo {
@@ -246,13 +257,9 @@ p:last-child {
 }
 
 .page-home .site-nav a {
-  color: var(--logo);
+  color: #fff;
   font-weight: 700;
-  text-shadow:
-    1px 0 0 #fff,
-    -1px 0 0 #fff,
-    0 1px 0 #fff,
-    0 -1px 0 #fff;
+  text-shadow: none;
 }
 
 .site-nav a.is-active,
@@ -781,6 +788,12 @@ p:last-child {
   }
 
   .site-nav.is-open { display: block; }
+
+  .page-home .site-nav a {
+    color: var(--ink);
+    font-weight: 400;
+    text-shadow: none;
+  }
 
   .site-nav ul {
     flex-direction: column;
